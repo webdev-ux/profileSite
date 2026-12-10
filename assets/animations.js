@@ -52,6 +52,7 @@ const initAnimations = () => {
         const buttons = document.querySelectorAll('a.rounded-full, button.rounded-full');
         
         buttons.forEach(btn => {
+            if (btn.id === 'mode-switch-btn' || btn.hasAttribute('data-no-magnetic')) return;
             // Wrap button contents if not already wrapped
             if (!btn.classList.contains('magnetic-element')) {
                 btn.classList.add('magnetic-element');
@@ -186,51 +187,25 @@ if (document.readyState === 'loading') {
 // Skill Toggle Logic
 const setupSkillToggle = () => {
     const switchBtn = document.getElementById('mode-switch-btn');
-    const labelDesign = document.getElementById('label-design');
-    const labelDev = document.getElementById('label-dev');
-    const switchKnob = document.getElementById('mode-switch-knob');
     const skillsSection = document.getElementById('skills');
-    
-    if (!switchBtn || !skillsSection || !switchKnob) return;
-    
-    let isDevMode = false;
-    
+
+    if (!switchBtn || !skillsSection) return;
+
+    let isDevMode = switchBtn.getAttribute('aria-checked') === 'true';
+
+    const syncState = () => {
+        switchBtn.setAttribute('aria-checked', String(isDevMode));
+        switchBtn.setAttribute('data-state', isDevMode ? 'on' : 'off');
+        skillsSection.classList.toggle('is-dev-mode', isDevMode);
+    };
+
     const toggleMode = () => {
         isDevMode = !isDevMode;
-        
-        if (isDevMode) {
-            skillsSection.classList.add('is-dev-mode');
-            console.log("%c Dev Mode Activated: Checking source code?", "color: #ff6b00; font-weight: bold;");
-            
-            // Update switch UI
-            switchKnob.style.transform = 'translateX(24px)';
-            
-            if (labelDesign && labelDev) {
-                labelDesign.classList.remove('opacity-100');
-                labelDesign.classList.add('opacity-40');
-                labelDev.classList.remove('opacity-40');
-                labelDev.classList.add('opacity-100');
-            }
-        } else {
-            skillsSection.classList.remove('is-dev-mode');
-            
-            // Update switch UI
-            switchKnob.style.transform = 'translateX(0)';
-            
-            if (labelDesign && labelDev) {
-                labelDesign.classList.remove('opacity-40');
-                labelDesign.classList.add('opacity-100');
-                labelDev.classList.remove('opacity-100');
-                labelDev.classList.add('opacity-40');
-            }
-        }
+        syncState();
     };
-    
+
+    syncState();
     switchBtn.addEventListener('click', toggleMode);
-    
-    // Allow clicking the labels directly to switch
-    if (labelDesign) labelDesign.addEventListener('click', () => { if (isDevMode) toggleMode(); });
-    if (labelDev) labelDev.addEventListener('click', () => { if (!isDevMode) toggleMode(); });
 };
 
 if (document.readyState === 'loading') {
