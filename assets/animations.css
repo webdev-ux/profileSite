@@ -1,5 +1,5 @@
 /* WCAG AA light-mode accent contrast fix */
-:root {
+:root:not(.dark) {
     --accent: oklch(48% 0.14 50);
 }
 
