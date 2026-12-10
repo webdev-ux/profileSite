@@ -1,41 +1,31 @@
-/* Dynamic Motion Design CSS */
+/* Motion System CSS */
 
-/* Smooth scrolling for the whole page */
-html {
-    scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
-/* Base class for elements that will be revealed on scroll */
-.motion-reveal,
-.reveal {
+/* Only hide below-the-fold motion-reveal elements when JS is active; initial viewport renders visible */
+html.js .motion-reveal:not(.motion-visible) {
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.32, 1), transform 0.8s cubic-bezier(0.16, 1, 0.32, 1);
-    will-change: opacity, transform;
+    transform: translateY(24px);
 }
 
-/* Class added when element is in view */
+.motion-reveal {
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.32, 1), transform 0.6s cubic-bezier(0.16, 1, 0.32, 1);
+}
+
 .motion-visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* Stagger delays for children */
-.motion-stagger-1 { transition-delay: 0.1s; }
-.motion-stagger-2 { transition-delay: 0.2s; }
-.motion-stagger-3 { transition-delay: 0.3s; }
-.motion-stagger-4 { transition-delay: 0.4s; }
-
-/* Magnetic button wrapper */
-.magnetic-wrap {
-    display: inline-block;
-    position: relative;
-}
-
-.magnetic-element {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.32, 1);
-    will-change: transform;
-}
+/* One stagger of 100ms per sibling group, max 4 */
+.motion-stagger-1 { transition-delay: 0ms; }
+.motion-stagger-2 { transition-delay: 100ms; }
+.motion-stagger-3 { transition-delay: 200ms; }
+.motion-stagger-4 { transition-delay: 300ms; }
 
 /* Design / Dev Switch (#skills) */
 #mode-switch-btn {
@@ -54,7 +44,6 @@ html {
     transition: background-color 200ms ease-out, border-color 200ms ease-out, transform 120ms ease-out;
 }
 
-/* 44x44px minimum touch/hit area while keeping 48x24 visual track */
 #mode-switch-btn::before {
     content: "";
     position: absolute;
@@ -65,8 +54,10 @@ html {
     transform: translate(-50%, -50%);
 }
 
-#mode-switch-btn:hover {
-    border-color: var(--foreground);
+@media (hover: hover) {
+    #mode-switch-btn:hover {
+        border-color: var(--foreground);
+    }
 }
 
 #mode-switch-btn:active {
@@ -111,7 +102,6 @@ html {
     letter-spacing: -0.04em;
 }
 
-/* Labels: >=4.5:1 contrast for inactive, bold + underline for active */
 .mode-label {
     color: var(--muted-foreground);
     font-weight: 500;
@@ -132,6 +122,19 @@ html {
         scroll-behavior: auto;
     }
 
+    html.js .motion-reveal:not(.motion-visible) {
+        transform: none;
+    }
+
+    .motion-reveal {
+        transition: opacity 150ms ease-out;
+        transition-delay: 0ms !important;
+    }
+
+    .motion-visible {
+        transform: none;
+    }
+
     #mode-switch-btn,
     #mode-switch-knob {
         transition: none;
@@ -146,6 +149,6 @@ html {
     #skills h3 > .design-text,
     #skills h3 > .dev-text {
         transform: none !important;
-        transition: opacity 200ms ease-out !important;
+        transition: opacity 150ms ease-out !important;
     }
 }
