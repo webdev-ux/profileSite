@@ -1,3 +1,8 @@
+/* WCAG AA light-mode accent contrast fix */
+:root {
+    --accent: oklch(48% 0.14 50);
+}
+
 /* Motion System CSS */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -151,4 +156,17 @@ html.js .motion-reveal:not(.motion-visible) {
         transform: none !important;
         transition: opacity 150ms ease-out !important;
     }
+}
+
+/* Disable transitions for one frame during theme switch */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+    transition: none !important;
+}
+
+/* Sticky header offset for anchor targets (header is 4rem / 64px) */
+section[id],
+[id] {
+    scroll-margin-top: 4.5rem;
 }
