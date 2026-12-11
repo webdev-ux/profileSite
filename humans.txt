@@ -1,0 +1,8 @@
+/* TEAM */
+Design & Development: Ahmed Toumaoui
+Site: https://uxdevlper.net/
+Location: Copenhagen, Denmark
+
+/* SITE */
+Language: English
+Last update: 2026-12-11
