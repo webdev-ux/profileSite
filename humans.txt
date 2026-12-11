@@ -1,8 +1,8 @@
 /* TEAM */
-Design & Development: Ahmed Toumaoui
+Designer & Developer: Ahmed Toumaoui
 Site: https://uxdevlper.net/
 Location: Copenhagen, Denmark
 
 /* SITE */
-Language: English
-Last update: 2026-12-11
+Last update: 2026/12/11
+Standards: HTML5, CSS3, WCAG 2.2
